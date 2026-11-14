@@ -23,11 +23,11 @@ Quarterly revenue for Q1 is about **$41.9 M** (see `Analysis Sum of Revenue.csv`
 
 | File | Contents |
 |---|---|
-| `credit_card.csv` | Weekly card records: card category (Blue, Silver, Gold, Platinum), annual fees, activation, acquisition cost, credit limit, revolving balance, transaction amount and count, utilisation, chip/swipe/online use, expense type, interest earned, delinquency |
+| `credit_card.csv` | Weekly card records: card category (Blue, Silver, Gold, Platinum), annual fees, activation, acquisition cost, credit limit, revolving balance, transaction amount and count, utilisation, chip/swipe/online use, expense type (travel, entertainment, bills, grocery, fuel, food), interest earned, delinquency |
 | `customer (1).csv`, `cust_add.csv` | Customer profiles: age, gender, dependants, education, marital status, state, job, income, car/house ownership, satisfaction score (`cust_add.csv` holds additional customers) |
 | `Credit_Card_Report1.pbix` | The Power BI report |
 
-The CSVs are loaded into PostgreSQL tables (`cc_detail`, `cust_detail`) that Power BI reads, with a calculated **Revenue** column (annual fees + transaction amount + interest earned).
+The CSVs (about 10,100 weekly card records) are loaded into PostgreSQL tables (`public.cc_detail1`, `public.cust_detail1`) that Power BI reads; the report adds a **Revenue** measure on the card data.
 
 ## Open it
 
