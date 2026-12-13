@@ -3,9 +3,11 @@
 An interactive Power BI report that tracks credit card revenue, transaction volume and outstanding balances by quarter and by U.S. state, built on weekly transaction data and customer profiles loaded from PostgreSQL.
 
 <!-- live:start -->
-**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Fcredit--card--dashboard-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/credit-card-dashboard/)
 
-![Screenshot of the web dashboard](docs/screenshot.jpg)
+**Live demo: [sumitdendage-projects.netlify.app/credit-card-dashboard](https://sumitdendage-projects.netlify.app/credit-card-dashboard/)**
+
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/credit-card-dashboard/)
 <!-- live:end -->
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-report-F2C811?logo=powerbi&logoColor=black)
@@ -50,10 +52,9 @@ The CSVs (about 10,100 weekly card records) are loaded into PostgreSQL tables (`
 
 ## Deployment
 
-The dashboard is static, so it needs no build step:
+Live at https://sumitdendage-projects.netlify.app/credit-card-dashboard/, hosted on Netlify together with my other project demos.
 
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/Credit_Card_Transaction_Detail/
-- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
+The site is static files in [`docs/`](docs/) with no build step, so any static host can serve it: `netlify.toml` already points Netlify at `docs/`, and GitHub Pages works with *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
 
 ## Open the Power BI report
 
