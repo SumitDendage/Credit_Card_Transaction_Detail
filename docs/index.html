@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Transactions Dashboard · Sumit Dendage</title>
+<meta name="description" content="Interactive dashboard of 10,108 weekly credit card records for 2023: revenue, transaction amount, interest and customer segments, filterable by quarter, card category and gender.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="wrap top">
+    <div>
+      <p class="eyebrow">Credit card analytics · 2023</p>
+      <h1>Credit Card Transactions Dashboard</h1>
+      <p class="sub">Revenue, spending and customer segments from 10,108 weekly card records. A web version of the Power BI report in this repository.</p>
+    </div>
+    <a class="gh" href="https://github.com/SumitDendage/Credit_Card_Transaction_Detail">GitHub ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="filters" aria-label="Filters">
+      <div class="filter" data-filter="qtr"><span>Quarter</span></div>
+      <div class="filter" data-filter="card"><span>Card category</span></div>
+      <div class="filter" data-filter="gender"><span>Gender</span></div>
+      <button type="button" class="reset" id="reset">Reset filters</button>
+    </section>
+
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+
+    <section class="grid">
+      <article class="panel wide" data-chart="weekly">
+        <header><h2>Weekly revenue</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart tall"><canvas aria-label="Line chart of revenue by week"></canvas></div>
+      </article>
+      <article class="panel" data-chart="exp">
+        <header><h2>Revenue by expense type</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart"><canvas aria-label="Bar chart of revenue by expense type"></canvas></div>
+      </article>
+      <article class="panel" data-chart="state">
+        <header><h2>Top 10 states by revenue</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart"><canvas aria-label="Bar chart of revenue for the ten largest states"></canvas></div>
+      </article>
+      <article class="panel" data-chart="card">
+        <header><h2>Revenue by card category</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart short"><canvas aria-label="Bar chart of revenue by card category"></canvas></div>
+      </article>
+      <article class="panel" data-chart="method">
+        <header><h2>Revenue by transaction method</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart short"><canvas aria-label="Bar chart of revenue by transaction method"></canvas></div>
+      </article>
+      <article class="panel" data-chart="job">
+        <header><h2>Revenue by customer job</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart"><canvas aria-label="Bar chart of revenue by customer job"></canvas></div>
+      </article>
+      <article class="panel" data-chart="age">
+        <header><h2>Revenue by age group</h2><button type="button" class="toggle">Table</button></header>
+        <div class="chart"><canvas aria-label="Bar chart of revenue by customer age group"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel notes">
+      <h2>About the data</h2>
+      <ul>
+        <li><strong>Revenue</strong> = annual fees + transaction amount + interest earned, per card-week.</li>
+        <li>Card records come from <code>credit_card.csv</code> (one row per card and week of 2023), joined to customer profiles in <code>customer (1).csv</code> by client number.</li>
+        <li>Transactions is the number of card transactions; activation rate is the share of cards activated within 30 days.</li>
+        <li>Data file: <a href="data.json">data.json</a>, built by <code>scripts/build_dashboard_data.py</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">Built by <a href="https://github.com/SumitDendage">Sumit Dendage</a> · Charts by Chart.js</footer>
+</div>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
